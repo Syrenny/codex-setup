@@ -10,13 +10,9 @@ fi
 node --version
 npm --version
 
-sudo -E pipx install --force "ansible-core~=2.17.0"
-sudo -E pipx inject ansible-core docker requests
 sudo chmod -R a+rX /opt/pipx
 
 sudo env PATH="${PATH}" npm install -g @openai/codex
-
-ansible-galaxy collection install -r infra/requirements.yml
 
 workspace_folder="$(git rev-parse --show-toplevel)"
 git config --global --add safe.directory "${workspace_folder}"

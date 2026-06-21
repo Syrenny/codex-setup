@@ -1,5 +1,5 @@
 {
-    "name": "vpn-kit",
+    "name": "{{ project_name }}",
     "build": {
         "dockerfile": "Dockerfile"
     },
@@ -14,37 +14,32 @@
         "vscode": {
             "extensions": [
                 "github.vscode-github-actions",
-                "wholroyd.jinja",
                 "foxundermoon.shell-format",
                 "yzhang.markdown-all-in-one",
                 "docker.docker",
                 "ms-azuretools.vscode-containers"
             ],
             "settings": {
-                "ansible.python.interpreterPath": "/usr/local/bin/python",
                 "yaml.validate": true
             }
         }
     },
     "mounts": [
-        "source=vpn-kit-apt-archives,target=/var/cache/apt/archives,type=volume",
-        "source=vpn-kit-apt-lists,target=/var/lib/apt/lists,type=volume",
-        "source=vpn-kit-pipx,target=/opt/pipx,type=volume",
-        "source=vpn-kit-uv-cache,target=/home/vscode/.cache/uv,type=volume",
-        "source=vpn-kit-pip-cache,target=/home/vscode/.cache/pip,type=volume",
-        "source=vpn-kit-npm-cache,target=/home/vscode/.npm,type=volume",
-        "source=vpn-kit-ansible-collections,target=/home/vscode/.ansible/collections,type=volume",
-        "source=vpn-kit-vscode-extensions,target=/home/vscode/.vscode-server/extensions,type=volume",
-        "source=vpn-kit-codex-home,target=/home/vscode/.codex,type=volume"
+        "source={{ project_name | lower | replace(' ', '-') }}-apt-archives,target=/var/cache/apt/archives,type=volume",
+        "source={{ project_name | lower | replace(' ', '-') }}-apt-lists,target=/var/lib/apt/lists,type=volume",
+        "source={{ project_name | lower | replace(' ', '-') }}-pipx,target=/opt/pipx,type=volume",
+        "source={{ project_name | lower | replace(' ', '-') }}-uv-cache,target=/home/vscode/.cache/uv,type=volume",
+        "source={{ project_name | lower | replace(' ', '-') }}-pip-cache,target=/home/vscode/.cache/pip,type=volume",
+        "source={{ project_name | lower | replace(' ', '-') }}-npm-cache,target=/home/vscode/.npm,type=volume",
+        "source={{ project_name | lower | replace(' ', '-') }}-vscode-extensions,target=/home/vscode/.vscode-server/extensions,type=volume",
+        "source={{ project_name | lower | replace(' ', '-') }}-codex-home,target=/home/vscode/.codex,type=volume"
     ],
     "containerEnv": {
         "PIPX_HOME": "/opt/pipx",
         "PIPX_BIN_DIR": "/usr/local/bin",
         "UV_CACHE_DIR": "/home/vscode/.cache/uv",
         "PIP_CACHE_DIR": "/home/vscode/.cache/pip",
-        "NPM_CONFIG_CACHE": "/home/vscode/.npm",
-        "ANSIBLE_COLLECTIONS_PATH": "/home/vscode/.ansible/collections:/usr/share/ansible/collections"
-    },
+        "NPM_CONFIG_CACHE": "/home/vscode/.npm"    },
     "postCreateCommand": "bash .devcontainer/post-create.sh",
     "postStartCommand": "mkdir -p .tmp",
     "hostRequirements": {

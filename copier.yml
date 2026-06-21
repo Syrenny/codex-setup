@@ -1,0 +1,9 @@
+# Copier template configuration.
+# Start simple: ask only for the project name.
+
+_subdirectory: template
+
+project_name:
+  type: str
+  help: Project name used for the devcontainer title and Docker named volume prefix.
+  default: my-project
