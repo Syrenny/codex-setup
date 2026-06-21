@@ -1,0 +1,10 @@
+# Project-local Codex settings. Keep secrets and machine-local auth in
+# ~/.codex/config.toml, not in this repository.
+
+personality = "pragmatic"
+model = "gpt-5.5"
+model_reasoning_effort = "high"
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+web_search = "live"
